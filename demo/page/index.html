@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A page in the game</title>
+	<style>
+		body { background: #223; color: #fff; font: 24px sans-serif; text-align: center; }
+		button { font: inherit; margin: 12px; padding: 16px 32px; }
+	</style>
+</head>
+<body>
+	<p id="answer">Waiting for Godot</p>
+	<button onclick="send({ type: 'hello' })">Say hello</button>
+	<button onclick="send({ type: 'close' })">Close</button>
+	<script>
+		const send = message => window.ipc.postMessage(JSON.stringify(message));
+
+		document.addEventListener('message', event => {
+			document.getElementById('answer').textContent = event.detail;
+		});
+	</script>
+</body>
+</html>
